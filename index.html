@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PixelForge Interactive</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#050505;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    header{
+      height:100vh;
+      background:
+      linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)),
+      url('https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1920&auto=format&fit=crop');
+
+      background-size:cover;
+      background-position:center;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+
+      padding:20px;
+    }
+
+    .hero-content img{
+      width:260px;
+      height:260px;
+      object-fit:cover;
+      border-radius:50%;
+      margin-bottom:25px;
+      animation:float 3s ease-in-out infinite;
+      border:4px solid #ff7b00;
+      box-shadow:0 0 35px #ff7b00;
+    }
+
+    @keyframes float{
+
+      0%{
+        transform:translateY(0px);
+      }
+
+      50%{
+        transform:translateY(-10px);
+      }
+
+      100%{
+        transform:translateY(0px);
+      }
+
+    }
+
+    .hero-content h1{
+      font-size:5rem;
+      margin-bottom:15px;
+      font-weight:bold;
+      text-shadow:0 0 25px rgba(255,123,0,0.6);
+    }
+
+    .pixel{
+      color:#e6e6e6;
+
+      text-shadow:
+      0 0 10px #ffffff,
+      0 0 20px #999;
+    }
+
+    .forge{
+      color:#ff7b00;
+
+      text-shadow:
+      0 0 10px #ff7b00,
+      0 0 25px #ff7b00;
+    }
+
+    .hero-content p{
+      font-size:1.4rem;
+      color:#ddd;
+      max-width:800px;
+      margin:auto;
+      margin-bottom:30px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:15px 35px;
+      margin:10px;
+      border-radius:12px;
+      text-decoration:none;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .btn-orange{
+      background:#ff7b00;
+      color:white;
+      box-shadow:0 0 20px #ff7b00;
+    }
+
+    .btn-orange:hover{
+      transform:scale(1.08);
+      background:#ff9500;
+    }
+
+    .btn-dark{
+      border:2px solid #ff7b00;
+      color:#ff7b00;
+    }
+
+    .btn-dark:hover{
+      background:#ff7b00;
+      color:white;
+    }
+
+    nav{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background:#0a0a0a;
+      padding:18px;
+      text-align:center;
+      border-bottom:1px solid #222;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      margin:0 18px;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    nav a:hover{
+      color:#ff7b00;
+    }
+
+    section{
+      padding:100px 10%;
+    }
+
+    .title{
+      text-align:center;
+      font-size:3rem;
+      margin-bottom:30px;
+      color:#ff7b00;
+
+      text-shadow:
+      0 0 15px #ff7b00;
+    }
+
+    .content{
+      max-width:1200px;
+      margin:auto;
+      font-size:1.1rem;
+      line-height:1.9;
+      color:#d1d1d1;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+      margin-top:50px;
+    }
+
+    .card{
+      background:#111;
+      border:1px solid #ff7b00;
+      border-radius:20px;
+      overflow:hidden;
+      transition:0.4s;
+
+      box-shadow:
+      0 0 20px rgba(255,123,0,0.2);
+    }
+
+    .card:hover{
+      transform:translateY(-10px) scale(1.03);
+
+      box-shadow:
+      0 0 25px rgba(255,123,0,0.6);
+    }
+
+    .card img{
+      width:100%;
+      height:240px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:25px;
+    }
+
+    .card-content h3{
+      color:#ff7b00;
+      margin-bottom:15px;
+      font-size:1.8rem;
+    }
+
+    .values-list li{
+      margin-bottom:12px;
+    }
+
+    .vacante-btn{
+      margin-top:20px;
+      display:inline-block;
+      background:#ff7b00;
+      padding:12px 25px;
+      border-radius:10px;
+      text-decoration:none;
+      color:white;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .vacante-btn:hover{
+      background:#ff9500;
+      transform:scale(1.05);
+    }
+
+    footer{
+      background:#0a0a0a;
+      text-align:center;
+      padding:40px;
+      border-top:1px solid #222;
+    }
+
+    footer h2{
+      color:#ff7b00;
+      margin-bottom:15px;
+    }
+
+    .logo-section{
+      text-align:center;
+      margin-bottom:40px;
+    }
+
+    .logo-section img{
+      width:320px;
+      height:320px;
+      object-fit:cover;
+      border-radius:50%;
+      border:4px solid #ff7b00;
+
+      box-shadow:
+      0 0 35px #ff7b00;
+
+      filter:
+      drop-shadow(0 0 20px #ff7b00);
+    }
+
+    @media(max-width:768px){
+
+      .hero-content h1{
+        font-size:3rem;
+      }
+
+      nav a{
+        display:inline-block;
+        margin:10px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <header id="inicio">
+
+    <div class="hero-content">
+
+      <img src="ChatGPT Image 13 may 2026, 00_35_12.png" alt="PixelForge Logo">
+
+      <h1>
+        <span class="pixel">Pixel</span><span class="forge">Forge</span>
+      </h1>
+
+      <p>
+        Forjando mundos que laten con tu corazón.
+      </p>
+
+      <a href="#about" class="btn btn-orange">Conócenos</a>
+
+      <a href="#games" class="btn btn-dark">
+        Nuestras Creaciones
+      </a>
+
+    </div>
+
+  </header>
+
+  <nav>
+
+    <a href="#inicio">Inicio</a>
+    <a href="#about">Sobre Nosotros</a>
+    <a href="#history">Historia</a>
+    <a href="#games">Creaciones</a>
+    <a href="#vacantes">Vacantes</a>
+    <a href="#contact">Contacto</a>
+
+  </nav>
+
+  <!-- SOBRE NOSOTROS -->
+
+  <section id="about">
+
+    <div class="logo-section">
+
+      <img src="ChatGPT Image 13 may 2026, 00_35_12.png" alt="Logo">
+
+    </div>
+
+    <h2 class="title">Sobre Nosotros</h2>
+
+    <div class="content">
+
+      <p>
+        PixelForge Interactive S.R.L. es una empresa especializada en el desarrollo de videojuegos modernos e innovadores. Nuestro objetivo es crear experiencias inmersivas capaces de emocionar y conectar con millones de jugadores alrededor del mundo.
+      </p>
+
+      <br>
+
+      <p>
+        Contamos con un equipo apasionado de programadores, diseñadores, artistas digitales y expertos en narrativa que trabajan juntos para construir videojuegos de alta calidad con gráficos impresionantes, historias épicas y mecánicas innovadoras.
+      </p>
+
+      <br>
+
+      <p>
+        Nuestra empresa apuesta por el futuro del entretenimiento digital utilizando nuevas tecnologías, inteligencia artificial y creatividad ilimitada para revolucionar la industria gaming.
+      </p>
+
+      <br><br><br>
+
+      <div class="cards">
+
+        <div class="card">
+
+          <div class="card-content">
+
+            <h3>Misión</h3>
+
+            <p>
+              Desarrollar videojuegos innovadores y emocionantes que inspiren, conecten y entretengan a jugadores de todas las edades mediante creatividad y tecnología.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="card">
+
+          <div class="card-content">
+
+            <h3>Visión</h3>
+
+            <p>
+              Convertirnos en una empresa líder en la industria gaming mundial, reconocida por la calidad, creatividad e innovación de nuestros videojuegos.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="card">
+
+          <div class="card-content">
+
+            <h3>Valores</h3>
+
+            <ul class="values-list">
+
+              <li>Innovación constante</li>
+              <li>Creatividad y originalidad</li>
+              <li>Trabajo en equipo</li>
+              <li>Pasión por el gaming</li>
+              <li>Compromiso con la calidad</li>
+              <li>Respeto y responsabilidad</li>
+
+            </ul>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- HISTORIA -->
+
+  <section id="history">
+
+    <h2 class="title">Nuestra Historia</h2>
+
+    <div class="content">
+
+      <p>
+        PixelForge nació como un pequeño proyecto entre jóvenes apasionados por los videojuegos y la tecnología. Lo que comenzó como una simple idea terminó convirtiéndose en una empresa enfocada en crear mundos digitales únicos.
+      </p>
+
+      <br>
+
+      <p>
+        Con esfuerzo, creatividad y dedicación, la compañía evolucionó hasta desarrollar proyectos para PC, consolas y dispositivos móviles. Actualmente, PixelForge continúa creciendo con la meta de convertirse en una de las empresas de videojuegos más reconocidas de Latinoamérica.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- CREACIONES -->
+
+  <section id="games">
+
+    <h2 class="title">Nuestras Creaciones</h2>
+
+    <div class="cards">
+
+      <div class="card">
+
+        <img src="WhatsApp Image 2026-05-18 at 12.14.52 AM.jpeg">
+
+        <div class="card-content">
+
+          <h3>Shadow Hunters</h3>
+
+          <p>
+            Un RPG de fantasía oscura lleno de criaturas mágicas, habilidades especiales y batallas épicas.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="card">
+
+        <img src="merge-cyber-racers-logo.avif">
+
+        <div class="card-content">
+
+          <h3>Cyber Velocity</h3>
+
+          <p>
+            Un juego futurista de carreras extremas con gráficos avanzados y una experiencia inmersiva.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="card">
+
+        <img src="BATTLE-ARENA_rgb.jpg">
+
+        <div class="card-content">
+
+          <h3>Battle Arena X</h3>
+
+          <p>
+            Un competitivo multijugador online con personajes únicos y torneos mundiales.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- VACANTES -->
+
+  <section id="vacantes">
+
+    <h2 class="title">Vacantes Disponibles</h2>
+
+    <div class="cards">
+
+      <div class="card">
+
+        <div class="card-content">
+
+          <h3>Desarrollador Unity</h3>
+
+          <p>
+            Buscamos programadores con experiencia en Unity y C# para crear videojuegos innovadores.
+          </p>
+
+          <a href="#contact" class="vacante-btn">
+            Aplicar
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="card">
+
+        <div class="card-content">
+
+          <h3>Diseñador 3D</h3>
+
+          <p>
+            Se necesita artista creativo para modelado 3D, animación y diseño de personajes.
+          </p>
+
+          <a href="#contact" class="vacante-btn">
+            Aplicar
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="card">
+
+        <div class="card-content">
+
+          <h3>Diseñador UI/UX</h3>
+
+          <p>
+            Crea interfaces modernas y experiencias visuales impresionantes para nuestros videojuegos.
+          </p>
+
+          <a href="#contact" class="vacante-btn">
+            Aplicar
+          </a>
+
+        </div>
+
+      </div>
+
+<div class="card">
+
+  <div class="card-content">
+
+    <h3>Tester de Videojuegos</h3>
+
+    <p>
+      Buscamos jugadores analíticos capaces de detectar errores, mejorar la experiencia del usuario y probar nuevas mecánicas en desarrollo.
+    </p>
+
+    <a href="#contact" class="vacante-btn">
+      Aplicar
+    </a>
+
+  </div>
+
+</div>
+
+<div class="card">
+
+  <div class="card-content">
+
+    <h3>Ingeniero de Sonido</h3>
+
+    <p>
+      Responsable de crear efectos de sonido inmersivos, ambientación y música épica para nuestros videojuegos.
+    </p>
+
+    <a href="#contact" class="vacante-btn">
+      Aplicar
+    </a>
+
+  </div>
+
+</div>
+
+<div class="card">
+
+  <div class="card-content">
+
+    <h3>Desarrollador Unreal Engine</h3>
+
+    <p>
+      Se busca programador con experiencia en Unreal Engine 5 para desarrollar videojuegos de nueva generación con gráficos avanzados.
+    </p>
+
+    <a href="#contact" class="vacante-btn">
+      Aplicar
+    </a>
+
+  </div>
+
+</div>
+
+
+
+    </div>
+
+  </section>
+
+  <!-- CONTACTO -->
+
+  <section id="contact">
+
+    <h2 class="title">Contacto</h2>
+
+    <div class="content" style="text-align:center;">
+
+      <p>Email: contact@pixelforge.com</p>
+
+      <br>
+
+      <p>Teléfono: +1 (809) 555-2026</p>
+
+      <br>
+
+      <p>Ubicación: San Cristóbal, República Dominicana</p>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <h2>PixelForge Interactive S.R.L.</h2>
+
+    <p>
+      Forjando mundos que laten con tu corazón.
+    </p>
+
+  </footer>
+
+</body>
+</html>
